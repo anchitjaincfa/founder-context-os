@@ -37,6 +37,7 @@ function App() {
   const [elapsed, setElapsed] = useState(0)
   const [micReady, setMicReady] = useState(false)
   const media = useRef<MediaRecorder | null>(null)
+  const audioStream = useRef<MediaStream | null>(null)
   const speech = useRef<{ stop: () => void } | null>(null)
   useEffect(() => { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)) }, [state])
   useEffect(() => {
@@ -55,7 +56,8 @@ function App() {
     if (!navigator.mediaDevices?.getUserMedia) { setNotice('Microphone access is not available here. Try a typed ramble instead.'); return }
     navigator.mediaDevices.getUserMedia({ audio: true }).then((stream) => {
       setMicReady(true)
-      if ('MediaRecorder' in window) { const recorder = new MediaRecorder(stream); media.current = recorder; recorder.start() }
+      if ('MediaRecorder' in window) { const recorder = new MediaRecorder(stream); audioStream.current = stream
+        media.current = recorder; recorder.start() }
       const w = window as unknown as { SpeechRecognition?: new () => any; webkitSpeechRecognition?: new () => any }
       const Recognition = w.SpeechRecognition || w.webkitSpeechRecognition
       if (Recognition) {
@@ -70,8 +72,9 @@ function App() {
   }
   function stopVoice() {
     media.current?.stop()
-    media.current?.stream.getTracks().forEach((track) => track.stop())
+    audioStream.current?.getTracks().forEach((track) => track.stop())
     speech.current?.stop()
+    audioStream.current = null
     media.current = null
     speech.current = null
     dispatch({ type: 'STOP_CAPTURE' })
