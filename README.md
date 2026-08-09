@@ -43,3 +43,6 @@ The app stores the workspace under founder-os-demo-v1 in localStorage. Reset is 
 ## Verification
 
 The tests cover routing, source-linked claims, conflict detection, evidence labels, reducer transitions, persistence invariants, and reset behavior. The GitHub Actions workflow runs tests and a production build on every push.
+
+
+Deployment target: Vercel.
