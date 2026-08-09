@@ -84,7 +84,7 @@ function artifactContent(agentId: AgentId, transcript: string, claims: ContextCl
 
 export function generateArtifact(agentId: AgentId, transcript: string, claims: ContextClaim[], captureId: string): Artifact {
   const artifactId = id('artifact')
-  const evidence = claims.slice(0, 3).map((claim, index) => ({ claimId: claim.id, label: index === 2 ? 'inferred' as const : 'grounded' as const, note: index === 2 ? 'This is an interpretation built from the capture.' : 'Directly traceable to the founder capture.' }))
+  const evidence: Artifact['evidence'] = claims.slice(0, 3).map((claim, index) => ({ claimId: claim.id, label: index === 2 ? 'inferred' as const : 'grounded' as const, note: index === 2 ? 'This is an interpretation built from the capture.' : 'Directly traceable to the founder capture.' }))
   evidence.push({ claimId: 'ungrounded-' + artifactId, label: 'ungrounded', note: 'A useful suggestion, not a stated founder fact. Treat it as a question.' })
   return {
     id: artifactId,
